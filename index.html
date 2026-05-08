@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Registration Form</title>
+  <style>
+    :root {
+      --panel: rgba(255, 255, 255, 0.92);
+      --text: #1f2933;
+      --muted: #52606d;
+      --accent: #0f766e;
+      --error: #b42318;
+      --success: #0b6e4f;
+      --border: #cbd2d9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      background: #f4efe6;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: min(100%, 520px);
+      background: var(--panel);
+      border: 1px solid rgba(203, 210, 217, 0.7);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    label {
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+      transform: translateY(-1px);
+    }
+
+    input.invalid {
+      border-color: var(--error);
+      background: rgba(180, 35, 24, 0.06);
+    }
+
+    input.valid {
+      border-color: var(--success);
+      background: rgba(11, 110, 79, 0.06);
+    }
+
+    .error {
+      min-height: 1.1em;
+      color: var(--error);
+      font-size: 0.9rem;
+    }
+
+    .status {
+      min-height: 1.2em;
+      font-weight: 700;
+    }
+
+    .status.success {
+      color: var(--success);
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      background: linear-gradient(135deg, #0f766e, #155e75);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      filter: brightness(1.05);
+    }
+  </style>
+</head>
+<body>
+  <section class="card">
+    <h1>User Registration</h1>
+    <p>Complete the form below. All fields are validated before submission.</p>
+
+    <form id="registrationForm" novalidate>
+      <div class="form-field">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="fullName" type="text" placeholder="e.g. Jane Doe" required>
+        <span class="error" id="fullNameError"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" placeholder="example@domain.com" required>
+        <span class="error" id="emailError"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Create a strong password" required>
+        <span class="error" id="passwordError"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter your password" required>
+        <span class="error" id="confirmPasswordError"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="age">Age</label>
+        <input id="age" name="age" type="number" min="0" placeholder="18" required>
+        <span class="error" id="ageError"></span>
+      </div>
+
+      <button type="submit">Register</button>
+      <div class="status" id="formStatus"></div>
+    </form>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
